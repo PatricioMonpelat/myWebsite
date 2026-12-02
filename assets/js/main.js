@@ -18,13 +18,32 @@
    */
   const headerToggleBtn = document.querySelector('.header-toggle');
 
-  function headerToggle() {
-    const isOpen = document.querySelector('#header').classList.toggle('header-show');
-    headerToggleBtn.classList.toggle('bi-list');
-    headerToggleBtn.classList.toggle('bi-x');
-    headerToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  const headerEl = document.querySelector('#header');
+  const navScrim = document.querySelector('.nav-scrim');
+
+  function headerToggle(forceClose) {
+    const open = forceClose === true ? false : !headerEl.classList.contains('header-show');
+    headerEl.classList.toggle('header-show', open);
+    headerToggleBtn.classList.toggle('bi-list', !open);
+    headerToggleBtn.classList.toggle('bi-x', open);
+    headerToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (navScrim) {
+      navScrim.classList.toggle('is-on', open);
+      navScrim.tabIndex = open ? 0 : -1;
+    }
+    document.documentElement.classList.toggle('nav-lock', open);
   }
   headerToggleBtn.addEventListener('click', headerToggle);
+  if (navScrim) navScrim.addEventListener('click', () => headerToggle(true));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && headerEl.classList.contains('header-show') && !document.querySelector('.cmdk.is-open')) {
+      headerToggle(true);
+      headerToggleBtn.focus();
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1200 && headerEl.classList.contains('header-show')) headerToggle(true);
+  });
   headerToggleBtn.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
@@ -257,7 +276,11 @@
   const submit  = form.querySelector('button[type="submit"]');
 
   const show = (el, on) => el && (el.style.display = on ? 'block' : 'none');
-  const setBusy = (on) => submit && (submit.disabled = on);
+  const setBusy = (on) => {
+    if (!submit) return;
+    submit.disabled = on;
+    submit.setAttribute('aria-busy', on ? 'true' : 'false');
+  };
 
   // estado inicial
   show(loading, false); show(okMsg, false); show(errMsg, false);

@@ -228,6 +228,161 @@
       line.classList.toggle("is-dim", isFocused && !lit);
       line.classList.toggle("is-lit", isFocused && lit);
     });
+
+    syncBoard();
+  }
+
+  const board = document.getElementById("skill-board");
+
+  function skillRecord(skillId) {
+    for (const cat of CATEGORIES) {
+      const index = cat.skills.findIndex((_, si) => cat.id + "-" + si === skillId);
+      if (index >= 0) return { cat, skill: cat.skills[index] };
+    }
+    return null;
+  }
+
+  function buildBoard() {
+    if (!board) return;
+    board.replaceChildren();
+
+    const detail = document.createElement("div");
+    detail.className = "skill-detail";
+    detail.innerHTML =
+      '<p class="skill-kicker" id="skill-kicker"></p>' +
+      '<h3 id="skill-title"></h3>' +
+      '<div class="skill-meter" id="skill-meter" hidden>' +
+        '<span class="skill-meter-track"><span class="skill-meter-fill" id="skill-meter-fill"></span></span>' +
+        '<span class="skill-meter-value" id="skill-meter-value"></span>' +
+      "</div>" +
+      '<p class="skill-desc" id="skill-desc"></p>';
+    board.appendChild(detail);
+
+    const filters = document.createElement("div");
+    filters.className = "skill-filters";
+    filters.setAttribute("role", "group");
+    filters.setAttribute("aria-label", "Skill groups");
+
+    const all = document.createElement("button");
+    all.type = "button";
+    all.className = "skill-filter";
+    all.dataset.filter = "all";
+    all.textContent = "All";
+    filters.appendChild(all);
+
+    CATEGORIES.forEach((cat) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "skill-filter";
+      button.dataset.filter = cat.id;
+      button.textContent = cat.label;
+      filters.appendChild(button);
+    });
+    board.appendChild(filters);
+
+    const picks = document.createElement("div");
+    picks.className = "skill-picks";
+
+    CATEGORIES.forEach((cat) => {
+      cat.skills.forEach((skill, si) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "skill-pick";
+        button.dataset.category = cat.id;
+        button.dataset.skill = cat.id + "-" + si;
+        const name = document.createElement("span");
+        name.className = "skill-pick-name";
+        name.textContent = skill.name;
+        const pct = document.createElement("span");
+        pct.className = "skill-pick-pct";
+        pct.textContent = skill.pct + "%";
+        button.append(name, pct);
+        picks.appendChild(button);
+      });
+    });
+    board.appendChild(picks);
+
+    board.addEventListener("click", (e) => {
+      const filter = e.target.closest(".skill-filter");
+      const pick = e.target.closest(".skill-pick");
+      if (filter) {
+        const id = filter.dataset.filter;
+        applyFocus(id === "all" ? null : { type: "category", category: id });
+        return;
+      }
+      if (!pick) return;
+      const key = { type: "skill", category: pick.dataset.category, skill: pick.dataset.skill };
+      const same = activeKey && activeKey.type === "skill" && activeKey.skill === key.skill;
+      applyFocus(same ? null : key);
+    });
+  }
+
+  function syncBoard() {
+    if (!board) return;
+    const kicker = board.querySelector("#skill-kicker");
+    const title = board.querySelector("#skill-title");
+    const desc = board.querySelector("#skill-desc");
+    const meter = board.querySelector("#skill-meter");
+    const fill = board.querySelector("#skill-meter-fill");
+    const value = board.querySelector("#skill-meter-value");
+    if (!kicker || !title || !desc) return;
+
+    let kickerText = "Full stack";
+    let titleText = "Five connected systems";
+    let descText = "Front-end, back-end, data, DevOps, and AI-assisted development. Select a skill to read where it sits.";
+    let pct = null;
+
+    if (activeKey && activeKey.type === "category") {
+      const cat = CATEGORIES.find((item) => item.id === activeKey.category);
+      if (cat) {
+        kickerText = "Subsystem";
+        titleText = cat.label;
+        descText = cat.skills.map((skill) => skill.name).join(" · ");
+      }
+    } else if (activeKey && activeKey.type === "skill") {
+      const record = skillRecord(activeKey.skill);
+      if (record) {
+        kickerText = record.cat.label;
+        titleText = record.skill.name;
+        descText = record.skill.desc;
+        pct = record.skill.pct;
+      }
+    }
+
+    kicker.textContent = kickerText;
+    title.textContent = titleText;
+    desc.textContent = descText;
+    if (meter && fill && value) {
+      const showMeter = pct != null;
+      meter.hidden = !showMeter;
+      if (showMeter) {
+        fill.style.setProperty("--pct", pct / 100);
+        value.textContent = pct + "%";
+      }
+    }
+
+    board.querySelectorAll(".skill-filter").forEach((button) => {
+      const id = button.dataset.filter;
+      const pressed = activeKey ? id === activeKey.category : id === "all";
+      button.setAttribute("aria-pressed", String(pressed));
+    });
+
+    board.querySelectorAll(".skill-pick").forEach((button) => {
+      const inGroup = !activeKey || button.dataset.category === activeKey.category;
+      const selected = activeKey && activeKey.type === "skill" && button.dataset.skill === activeKey.skill;
+      button.setAttribute("aria-pressed", String(!!selected));
+      button.classList.toggle("is-dim", !!activeKey && !inGroup && !selected);
+    });
+  }
+
+  buildBoard();
+  syncBoard();
+
+  if ("IntersectionObserver" in window) {
+    const motionWatch = new IntersectionObserver(([entry]) => {
+      mount.classList.toggle("is-offscreen", !entry.isIntersecting);
+    });
+    motionWatch.observe(mount);
   }
 
   mount.addEventListener("click", (e) => {

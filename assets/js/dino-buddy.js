@@ -37,12 +37,12 @@
       <stop offset="1" stop-color="#438546"/>
     </linearGradient>
     <linearGradient id="dnb-belly" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff8e2"/>
-      <stop offset="1" stop-color="#ecd49d"/>
+      <stop offset="0" stop-color="#f4f7f4"/>
+      <stop offset="1" stop-color="#c9d4cc"/>
     </linearGradient>
     <linearGradient id="dnb-spike" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fbdf96"/>
-      <stop offset="1" stop-color="#d39a3f"/>
+      <stop offset="0" stop-color="#d7e4df"/>
+      <stop offset="1" stop-color="#6d8480"/>
     </linearGradient>
     <radialGradient id="dnb-iris" cx="40%" cy="35%" r="70%">
       <stop offset="0" stop-color="#8a6236"/>
@@ -53,9 +53,9 @@
       <stop offset="1" stop-color="#5a361b"/>
     </linearGradient>
     <radialGradient id="dnb-glow">
-      <stop offset="0" stop-color="#fff6cf" stop-opacity="1"/>
-      <stop offset=".3" stop-color="#f5cf6e" stop-opacity=".8"/>
-      <stop offset="1" stop-color="#c8a45c" stop-opacity="0"/>
+      <stop offset="0" stop-color="#e7f6f4" stop-opacity="1"/>
+      <stop offset=".3" stop-color="#8eddd6" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#6ec9c2" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="dnb-screenglow">
       <stop offset="0" stop-color="#a9dcff" stop-opacity=".55"/>
@@ -74,7 +74,7 @@
 
         <g class="dnb-tail">
           <path d="M-25.7,-21 L-28.9,-27.7 L-21,-24.8 Z M-30.5,-16.2 L-34.2,-21.7 L-26.9,-19.9 Z M-34.9,-10.9 L-38.4,-15.1 L-32.3,-14.2 Z"
-                fill="url(#dnb-spike)" stroke="#b5822f" stroke-width="1.1" stroke-linejoin="round"/>
+                fill="url(#dnb-spike)" stroke="#4e625c" stroke-width="1.1" stroke-linejoin="round"/>
           <path d="M-8,-31 C-21,-29 -31,-19 -41,-4 C-31,-5.2 -20,-10 -9,-14 Z"
                 fill="url(#dnb-skin)" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/>
           <circle cx="-21" cy="-20" r="2.1" fill="#3f8a43" opacity=".45"/>
@@ -92,7 +92,7 @@
         </g>
 
         <path d="M-2.4,-38.5 L-1.4,-45.8 L3.2,-39.4 Z M-8.6,-36 L-10.2,-43.4 L-3.2,-38.4 Z M-14.1,-31.2 L-18.4,-37.8 L-9.9,-35.4 Z M-17,-24.7 L-23.6,-28.6 L-15,-30.3 Z"
-              fill="url(#dnb-spike)" stroke="#b5822f" stroke-width="1.4" stroke-linejoin="round"/>
+              fill="url(#dnb-spike)" stroke="#4e625c" stroke-width="1.4" stroke-linejoin="round"/>
 
         <ellipse cx="0" cy="-22" rx="17" ry="16" fill="url(#dnb-skin)" stroke="${OL}" stroke-width="1.6"/>
         <circle cx="-8" cy="-30" r="2.6" fill="#3f8a43" opacity=".4"/>
@@ -134,7 +134,7 @@
 
         <g class="dnb-head">
           <path d="M1.5,-54.5 L.5,-62.5 L7.5,-58.5 Z M8,-59.6 L11.5,-67 L15,-60.4 Z M17,-60 L22.5,-64.5 L22.5,-58 Z"
-                fill="url(#dnb-spike)" stroke="#b5822f" stroke-width="1.4" stroke-linejoin="round"/>
+                fill="url(#dnb-spike)" stroke="#4e625c" stroke-width="1.4" stroke-linejoin="round"/>
           <path d="M.5,-39 C-1,-53 7.5,-61 15.5,-60.5 C23,-60 26,-55 27.5,-51 C32,-50 34.5,-45.5 34,-40.5 C33.5,-34.8 28,-32.5 20.5,-32.5 C14,-32.5 8,-31.5 3.5,-30 Z"
                 fill="url(#dnb-skin)" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>
           <path d="M6.5,-55 q6,-4.5 14,-2.6" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" opacity=".4"/>
@@ -190,10 +190,10 @@
   </g>
 
   <g class="dnb-term" transform="scale(0)">
-    <rect y="-50" height="42" rx="8" fill="#0f0d0a" stroke="#c8a45c" stroke-opacity=".7"/>
+    <rect y="-50" height="42" rx="8" fill="#0f0d0a" stroke="#6ec9c2" stroke-opacity=".7"/>
     <path d="M-5,-8.6 L0,-1 L5,-8.6 Z" fill="#0f0d0a"/>
-    <path d="M-5.6,-8.4 L0,-.2 L5.6,-8.4" fill="none" stroke="#c8a45c" stroke-opacity=".7"/>
-    <text class="dnb-term-l1" y="-33" fill="#ece6da"></text>
+    <path d="M-5.6,-8.4 L0,-.2 L5.6,-8.4" fill="none" stroke="#6ec9c2" stroke-opacity=".7"/>
+    <text class="dnb-term-l1" y="-33" fill="#d5dae3"></text>
     <text class="dnb-term-l2" y="-17.5" fill="#8fe07c"></text>
   </g>
 </svg>`;

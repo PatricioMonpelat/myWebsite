@@ -45,19 +45,18 @@
 
   <body class="index-page">
     <a href="#main-content" class="skip-link">Skip to main content</a>
+    <i
+      class="header-toggle d-xl-none bi bi-list"
+      role="button"
+      tabindex="0"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="navmenu"
+    ></i>
     <header
       id="header"
       class="header dark-background d-flex flex-column justify-content-center"
     >
-      <i
-        class="header-toggle d-xl-none bi bi-list"
-        role="button"
-        tabindex="0"
-        aria-label="Toggle navigation menu"
-        aria-expanded="false"
-        aria-controls="navmenu"
-      ></i>
-
       <div class="header-container sidebar-card">
         <span class="sidebar-progress" aria-hidden="true"></span>
 
@@ -71,7 +70,7 @@
                 </linearGradient>
               </defs>
               <rect width="48" height="48" fill="url(#bm-sky)" />
-              <g fill="#f3d68a">
+              <g fill="#d5e2ea">
                 <circle class="bm-tw" cx="9" cy="10" r=".7" />
                 <circle class="bm-tw bm-d2" cx="38" cy="9" r=".6" />
                 <circle class="bm-tw bm-d3" cx="40" cy="30" r=".7" />
@@ -107,10 +106,13 @@
               <a href="#about"><i class="bi bi-person navicon"></i><span class="nav-label">About</span><span class="nav-num">02</span></a>
             </li>
             <li>
-              <a href="#resume"><i class="bi bi-file-earmark-text navicon"></i><span class="nav-label">Resume</span><span class="nav-num">03</span></a>
+              <a href="#skills"><i class="bi bi-diagram-3 navicon"></i><span class="nav-label">Skills</span><span class="nav-num">03</span></a>
             </li>
             <li>
-              <a href="#contact"><i class="bi bi-envelope navicon"></i><span class="nav-label">Contact</span><span class="nav-num">04</span></a>
+              <a href="#resume"><i class="bi bi-file-earmark-text navicon"></i><span class="nav-label">Resume</span><span class="nav-num">04</span></a>
+            </li>
+            <li>
+              <a href="#contact"><i class="bi bi-envelope navicon"></i><span class="nav-label">Contact</span><span class="nav-num">05</span></a>
             </li>
           </ul>
         </nav>
@@ -128,6 +130,8 @@
         </div>
       </div>
     </header>
+
+    <button type="button" class="nav-scrim" aria-label="Close menu" tabindex="-1"></button>
 
     <main class="main" id="main-content" tabindex="-1">
       <!-- Hero Section -->
@@ -230,8 +234,8 @@
                           <stop offset="1" stop-color="#3b2c18" />
                         </linearGradient>
                         <radialGradient id="dw-moonglow">
-                          <stop offset="0" stop-color="#f3d68a" stop-opacity=".35" />
-                          <stop offset="1" stop-color="#f3d68a" stop-opacity="0" />
+                          <stop offset="0" stop-color="#d5e2ea" stop-opacity=".35" />
+                          <stop offset="1" stop-color="#d5e2ea" stop-opacity="0" />
                         </radialGradient>
                         <radialGradient id="dw-lava" cx="50%" cy="100%" r="100%">
                           <stop offset="0" stop-color="#ffb347" stop-opacity=".9" />
@@ -242,8 +246,8 @@
                           <stop offset="1" stop-color="#1c3220" />
                         </linearGradient>
                         <linearGradient id="dw-shoot" x1="0" y1="0" x2="1" y2="0">
-                          <stop offset="0" stop-color="#fff3c4" />
-                          <stop offset="1" stop-color="#fff3c4" stop-opacity="0" />
+                          <stop offset="0" stop-color="#e7f1f4" />
+                          <stop offset="1" stop-color="#e7f1f4" stop-opacity="0" />
                         </linearGradient>
                         <mask id="dw-crescent">
                           <rect width="160" height="160" fill="#fff" />
@@ -253,7 +257,7 @@
 
                       <rect width="160" height="160" fill="url(#dw-sky)" />
 
-                      <g fill="#f3d68a">
+                      <g fill="#d5e2ea">
                         <circle class="dw-tw" cx="22" cy="24" r="1" />
                         <circle class="dw-tw dw-d2" cx="48" cy="14" r=".7" />
                         <circle class="dw-tw dw-d3" cx="70" cy="30" r="1.1" />
@@ -271,7 +275,7 @@
                       <path class="dw-shoot" d="M64,20 l-22,9" stroke="url(#dw-shoot)" stroke-width="1.2" stroke-linecap="round" />
 
                       <circle cx="112" cy="40" r="28" fill="url(#dw-moonglow)" />
-                      <circle cx="112" cy="40" r="12" fill="#f1d58f" mask="url(#dw-crescent)" />
+                      <circle cx="112" cy="40" r="12" fill="#e8eef2" mask="url(#dw-crescent)" />
 
                       <g class="dw-smoke" fill="#4a423a">
                         <circle cx="42" cy="66" r="3.5" />
@@ -285,15 +289,15 @@
                       <path d="M0,104 C30,92 60,96 90,100 C120,104 140,90 160,94 V160 H0 Z" fill="#17251b" />
                       <path d="M0,120 C35,108 70,112 100,118 C125,122 145,112 160,114 V160 H0 Z" fill="#203725" />
                       <path d="M0,138 C40,124 80,128 120,134 C140,137 152,132 160,130 V160 H0 Z" fill="url(#dw-front)" />
-                      <path d="M0,138 C40,124 80,128 120,134 C140,137 152,132 160,130" fill="none" stroke="#c8a45c" stroke-opacity=".3" stroke-width=".8" />
+                      <path d="M0,138 C40,124 80,128 120,134 C140,137 152,132 160,130" fill="none" stroke="#6ec9c2" stroke-opacity=".3" stroke-width=".8" />
 
                       <path d="M120,104 q-1,-6 1,-10 M121,96 q-4,-2 -7,0 M121,96 q4,-3 7,-1 M121,99 q-3,0 -5,2 M121,99 q3,-1 5,1" stroke="#0f1a12" stroke-width="1.4" fill="none" stroke-linecap="round" />
                       <path d="M24,132 l1.5,-4 l1,4 M28,131 l1.2,-3.4 l.8,3.4 M134,134 l1.4,-4 l1,4 M138,133 l1.2,-3.2 l.8,3.2" stroke="#4f8a4f" stroke-width=".9" fill="none" stroke-linecap="round" />
 
                       <ellipse cx="74" cy="153" rx="18" ry="5.5" fill="#0d160f" />
-                      <path d="M56,152 q18,-6 36,0" stroke="#c8a45c" stroke-opacity=".35" stroke-width=".8" fill="none" />
+                      <path d="M56,152 q18,-6 36,0" stroke="#6ec9c2" stroke-opacity=".35" stroke-width=".8" fill="none" />
 
-                      <g fill="#f5d67a">
+                      <g fill="#d5e2ea">
                         <circle class="dw-ff" cx="30" cy="118" r="1" />
                         <circle class="dw-ff dw-d3" cx="104" cy="124" r=".9" />
                         <circle class="dw-ff dw-d2" cx="146" cy="108" r="1" />
@@ -304,11 +308,11 @@
                     <svg viewBox="0 0 20 24">
                       <defs>
                         <linearGradient id="egg-shell" x1="0" y1="0" x2="1" y2="1">
-                          <stop offset="0" stop-color="#fff8e2" />
-                          <stop offset="1" stop-color="#e6cf98" />
+                          <stop offset="0" stop-color="#f4f7f6" />
+                          <stop offset="1" stop-color="#c5d4d0" />
                         </linearGradient>
                       </defs>
-                      <path d="M10,1.5 C14.8,1.5 18,9 18,14.5 C18,19.4 14.4,22.5 10,22.5 C5.6,22.5 2,19.4 2,14.5 C2,9 5.2,1.5 10,1.5Z" fill="url(#egg-shell)" stroke="#b5822f" stroke-width=".9" />
+                      <path d="M10,1.5 C14.8,1.5 18,9 18,14.5 C18,19.4 14.4,22.5 10,22.5 C5.6,22.5 2,19.4 2,14.5 C2,9 5.2,1.5 10,1.5Z" fill="url(#egg-shell)" stroke="#5f7874" stroke-width=".9" />
                       <circle cx="7" cy="9.5" r="1.6" fill="#6fb664" />
                       <circle cx="13.2" cy="13" r="2" fill="#6fb664" />
                       <circle cx="8" cy="17.5" r="1.3" fill="#6fb664" />
@@ -335,10 +339,10 @@
                       <i class="bi bi-telephone"></i>
                       +54 9 (11) 3456-8899
                     </a>
-                    <a href="#" class="contact-item">
-                      <i class="bi bi-geo-alt"></i>
-                      Buenos Aires, Argentina
-                    </a>
+                    <span class="contact-item is-static">
+                      <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                      San Isidro, Buenos Aires
+                    </span>
                   </div>
                 </div>
               </div>
@@ -495,17 +499,22 @@
         <!-- End Section Title -->
 
         <div class="container" data-aos="fade-up" data-aos-delay="100">
-          <div class="orrery-wrap">
-            <div
-              class="systems-orrery"
-              id="systems-orrery"
-              role="group"
-              aria-label="Interactive diagram of skills grouped into five connected subsystems: Front-End, Back-End, Data, DevOps &amp; Tools, and AI-Assisted Development, orbiting a central Full-Stack Systems core"
-            ></div>
-            <p class="orrery-hint">
-              <i class="bi bi-cursor" aria-hidden="true"></i>
-              Select a node to trace how it connects through the system.
-            </p>
+          <div class="skills-stage">
+            <div class="orrery-wrap">
+              <div
+                class="systems-orrery"
+                id="systems-orrery"
+                role="group"
+                aria-label="Interactive diagram of skills grouped into five connected subsystems: Front-End, Back-End, Data, DevOps, and AI-Assisted Development, orbiting a central Full-Stack Systems core"
+              ></div>
+              <p class="orrery-hint">
+                <i class="bi bi-cursor" aria-hidden="true"></i>
+                Select a node, or pick a skill from the list.
+              </p>
+            </div>
+            <div class="skill-board" id="skill-board">
+              <p class="skill-desc">Front-end, back-end, data, DevOps, and AI-assisted development.</p>
+            </div>
           </div>
 
           <noscript>
@@ -1469,7 +1478,7 @@
                   </div>
                   <div class="content">
                     <h4>Phone</h4>
-                    <p>+54 9 (11) 3456-8899</p>
+                    <p><a href="tel:+5491134568899">+54 9 (11) 3456-8899</a></p>
                   </div>
                 </div>
 
@@ -1489,7 +1498,7 @@
 
                 <div class="info-item">
                   <div class="icon-box">
-                    <i class="bi bi-envelope"></i>
+                    <i class="bi bi-linkedin"></i>
                   </div>
                   <div class="content">
                     <h4>LinkedIn</h4>

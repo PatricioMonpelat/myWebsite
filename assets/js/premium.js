@@ -148,21 +148,21 @@
         for (let j = i + 1; j < pts.length; j++) {
           const b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
           if (d2 < LINK2) {
-            ctx.strokeStyle = `rgba(200,164,92,${((1 - d2 / LINK2) * 0.16).toFixed(3)})`;
+            ctx.strokeStyle = `rgba(110,201,194,${((1 - d2 / LINK2) * 0.16).toFixed(3)})`;
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           }
         }
         if (mouse.active) {
           const d = Math.hypot(a.x - mouse.x, a.y - mouse.y);
           if (d < REACH) {
-            ctx.strokeStyle = `rgba(243,214,138,${((1 - d / REACH) * 0.38).toFixed(3)})`;
+            ctx.strokeStyle = `rgba(215,246,242,${((1 - d / REACH) * 0.38).toFixed(3)})`;
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
           }
         }
       }
       for (const p of pts) {
         const tw = 0.55 + 0.45 * Math.sin(t / 900 + p.ph);
-        ctx.fillStyle = `rgba(243,214,138,${(0.3 + 0.5 * tw).toFixed(3)})`;
+        ctx.fillStyle = `rgba(215,246,242,${(0.3 + 0.5 * tw).toFixed(3)})`;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
       }
     }
@@ -372,7 +372,7 @@
     t.querySelector("span").textContent = msg;
     t.classList.add("is-on");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove("is-on"), 2200);
+    toastTimer = setTimeout(() => t.classList.remove("is-on"), 3400);
   }
 
   async function copyText(text) {
@@ -403,9 +403,9 @@
     const COMMANDS = [
       { group: "Navigate", icon: "bi-house", label: "Home", hint: "01", run: () => go("#hero") },
       { group: "Navigate", icon: "bi-person", label: "About", hint: "02", run: () => go("#about") },
-      { group: "Navigate", icon: "bi-diagram-3", label: "Skills", run: () => go("#skills") },
-      { group: "Navigate", icon: "bi-file-earmark-text", label: "Resume", hint: "03", run: () => go("#resume") },
-      { group: "Navigate", icon: "bi-envelope", label: "Contact", hint: "04", run: () => go("#contact") },
+      { group: "Navigate", icon: "bi-diagram-3", label: "Skills", hint: "03", run: () => go("#skills") },
+      { group: "Navigate", icon: "bi-file-earmark-text", label: "Resume", hint: "04", run: () => go("#resume") },
+      { group: "Navigate", icon: "bi-envelope", label: "Contact", hint: "05", run: () => go("#contact") },
       {
         group: "Actions", icon: "bi-download", label: "Download CV",
         run: () => { const a = document.createElement("a"); a.href = "resume.pdf"; a.download = ""; document.body.appendChild(a); a.click(); a.remove(); },
@@ -413,7 +413,7 @@
       { group: "Actions", icon: "bi-clipboard", label: "Copy email address", run: () => copyText(EMAIL) },
       { group: "Actions", icon: "bi-send", label: "Write me an email", run: () => { window.location.href = `mailto:${EMAIL}`; } },
       {
-        group: "Actions", icon: "bi-stars", label: "Say hi to the dino 🦖",
+        group: "Actions", icon: "bi-stars", label: "Say hi to the dinosaur",
         run: () => { go("#about"); setTimeout(() => window.dispatchEvent(new CustomEvent("dino:hello")), reduce ? 50 : 900); },
       },
       { group: "Links", icon: "bi-linkedin", label: "LinkedIn", hint: "↗", run: () => openUrl("https://www.linkedin.com/in/patricio-monpelat") },
